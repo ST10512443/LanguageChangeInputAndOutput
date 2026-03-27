@@ -2,6 +2,9 @@ package za.ac.iie.languagechangeinputandoutput
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
+import android.widget.EditText
+
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,16 +17,19 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        // get the button using the id we set on the user interface
-        val clickMeButton = findViewById<Button>(R.id.btnClickMe)
 
-        // add code to the button that happens when it is clicked
-        clickMeButton?.setOnClickListener {
-            Toast.makeText(
-                this@MainActivity,
-                "Button clicked", Toast.LENGTH_LONG
-            ).show()
 
+
+// get the button using the id we set on the user interface
+            val clickMeButton = findViewById<Button>(R.id.btnClickMe)
+
+        //get the text view and edit
+            val welcomeTextView = findViewById<TextView>(R.id.txtWelcome)
+            val nameEditText = findViewById<EditText>(R.id.txfName)
+
+        //add code to the button that happens when it is clicked
+            clickMeButton.setOnClickListener {
+                welcomeTextView.text = "Welcome, ${nameEditText.text}!"
 
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
                 val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
