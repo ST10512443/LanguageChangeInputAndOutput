@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.EditText
+import android.widget.Switch
 
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -26,10 +27,24 @@ class MainActivity : AppCompatActivity() {
         //get the text view and edit
             val welcomeTextView = findViewById<TextView>(R.id.txtWelcome)
             val nameEditText = findViewById<EditText>(R.id.txfName)
+        //zulu switch
+        val zuluSwitch = findViewById<Switch>(R.id.zuluSwitch)
 
         //add code to the button that happens when it is clicked
             clickMeButton.setOnClickListener {
-                welcomeTextView.text = "Welcome, ${nameEditText.text}!"
+                var greeting: String
+
+                if (zuluSwitch.isChecked) {
+                    greeting = "Sawubona, ${nameEditText.text}!"
+                } else {
+                    greeting = "Greetings, ${nameEditText.text}!"
+                }
+
+                welcomeTextView.text = greeting
+                //without zulu
+              //  welcomeTextView.text = "Welcome, ${nameEditText.text}!"
+
+
 
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
                 val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
